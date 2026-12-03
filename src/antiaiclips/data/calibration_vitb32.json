@@ -1,0 +1,11 @@
+{
+  "version": "cal-vitb32-v2",
+  "model": "ViT-B-32/laion2b_s34b_b79k@1a25a446712ba5ee05982a381eed697ef9b435cf",
+  "low": 0.1366,
+  "high": 0.3526,
+  "rule": "low = 95th percentile negative cosine; high = maximum positive cosine; brief-style descriptive prompts",
+  "n_positive": 10,
+  "n_negative": 90,
+  "positive_mean": 0.3258,
+  "negative_mean": 0.0332
+}

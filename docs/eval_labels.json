@@ -1,0 +1,12 @@
+{
+  "judge": "Model-based: labelled by the AI developer (Claude, the coding assistant that built this) by viewing each exported-format preview crop on 2026-12-03. Not a human judgement.",
+  "criterion": "1 = a creator could use this crop for the brief as written (right subject AND right medium; a photograph when a photograph was asked); 0 otherwise.",
+  "labels": {
+    "named-object": {"oc-05d7594ae7": 1, "oc-f139a2c42f": 1, "oc-11017f291e": 1, "oc-333db33e8f": 0},
+    "historic-event": {},
+    "contemporary": {"oc-f48e6ed3fb": 0, "oc-9e346a462d": 0, "oc-8c0a9e20d8": 0, "oc-b8369b2249": 0, "oc-2d29f6ca7c": 0, "oc-212f030e6e": 0},
+    "photo-not-illustration": {"oc-c826b574f7": 0, "oc-20e0cdafc7": 0, "oc-553a2aa616": 1, "oc-8f2cb45b66": 0},
+    "narrow-crop": {"oc-c586cbe481": 1, "oc-dd78bb4b3f": 1, "oc-d514fffcbb": 1, "oc-a63fd95488": 0},
+    "rare-miss": {"oc-a602a553fd": 0}
+  }
+}

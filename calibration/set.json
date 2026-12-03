@@ -1,0 +1,615 @@
+{
+  "summary": {
+    "version": "cal-vitb32-v2",
+    "model": "ViT-B-32/laion2b_s34b_b79k@1a25a446712ba5ee05982a381eed697ef9b435cf",
+    "low": 0.1366,
+    "high": 0.3526,
+    "rule": "low = 95th percentile negative cosine; high = maximum positive cosine; brief-style descriptive prompts",
+    "n_positive": 10,
+    "n_negative": 90,
+    "positive_mean": 0.3258,
+    "negative_mean": 0.0332
+  },
+  "pairs": [
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Cape_Neddick_Lighthouse_with_Bell_Tower_Maine.JPG",
+      "prompt": "a photograph of a white lighthouse tower on a rocky coast with the keeper's house beside it",
+      "label": 1,
+      "cosine": 0.30863
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Cape_Neddick_Lighthouse_with_Bell_Tower_Maine.JPG",
+      "prompt": "a photograph of a black steam locomotive standing on the tracks next to green carriages",
+      "label": 0,
+      "cosine": 0.08083
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Cape_Neddick_Lighthouse_with_Bell_Tower_Maine.JPG",
+      "prompt": "a photograph of the tall masts and rigging of a sailing ship moored in a harbour",
+      "label": 0,
+      "cosine": 0.11763
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Cape_Neddick_Lighthouse_with_Bell_Tower_Maine.JPG",
+      "prompt": "a photograph looking down the nave of a gothic cathedral interior with rows of chairs",
+      "label": 0,
+      "cosine": 0.01798
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Cape_Neddick_Lighthouse_with_Bell_Tower_Maine.JPG",
+      "prompt": "a photograph of an old horse-drawn carriage with large spoked wheels on display",
+      "label": 0,
+      "cosine": 0.0907
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Cape_Neddick_Lighthouse_with_Bell_Tower_Maine.JPG",
+      "prompt": "a photograph of a suspension bridge lit up at night over a river",
+      "label": 0,
+      "cosine": 0.06248
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Cape_Neddick_Lighthouse_with_Bell_Tower_Maine.JPG",
+      "prompt": "a photograph of a blue mountain lake surrounded by green alpine slopes and peaks",
+      "label": 0,
+      "cosine": -0.00316
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Cape_Neddick_Lighthouse_with_Bell_Tower_Maine.JPG",
+      "prompt": "a photograph of a tabby cat standing in the snow looking at the camera",
+      "label": 0,
+      "cosine": 0.01949
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Cape_Neddick_Lighthouse_with_Bell_Tower_Maine.JPG",
+      "prompt": "a photograph of factory chimneys with smoke rising behind a dark forest",
+      "label": 0,
+      "cosine": 0.13659
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Cape_Neddick_Lighthouse_with_Bell_Tower_Maine.JPG",
+      "prompt": "a photograph of a woman harvesting wheat by hand in a golden field",
+      "label": 0,
+      "cosine": 0.02127
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Kirov_Oblast_Zuevka_railway_station_asv2019-05_img2.jpg",
+      "prompt": "a photograph of a white lighthouse tower on a rocky coast with the keeper's house beside it",
+      "label": 0,
+      "cosine": 0.0272
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Kirov_Oblast_Zuevka_railway_station_asv2019-05_img2.jpg",
+      "prompt": "a photograph of a black steam locomotive standing on the tracks next to green carriages",
+      "label": 1,
+      "cosine": 0.3012
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Kirov_Oblast_Zuevka_railway_station_asv2019-05_img2.jpg",
+      "prompt": "a photograph of the tall masts and rigging of a sailing ship moored in a harbour",
+      "label": 0,
+      "cosine": 0.11365
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Kirov_Oblast_Zuevka_railway_station_asv2019-05_img2.jpg",
+      "prompt": "a photograph looking down the nave of a gothic cathedral interior with rows of chairs",
+      "label": 0,
+      "cosine": -0.00358
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Kirov_Oblast_Zuevka_railway_station_asv2019-05_img2.jpg",
+      "prompt": "a photograph of an old horse-drawn carriage with large spoked wheels on display",
+      "label": 0,
+      "cosine": 0.19639
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Kirov_Oblast_Zuevka_railway_station_asv2019-05_img2.jpg",
+      "prompt": "a photograph of a suspension bridge lit up at night over a river",
+      "label": 0,
+      "cosine": 0.01353
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Kirov_Oblast_Zuevka_railway_station_asv2019-05_img2.jpg",
+      "prompt": "a photograph of a blue mountain lake surrounded by green alpine slopes and peaks",
+      "label": 0,
+      "cosine": -0.01701
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Kirov_Oblast_Zuevka_railway_station_asv2019-05_img2.jpg",
+      "prompt": "a photograph of a tabby cat standing in the snow looking at the camera",
+      "label": 0,
+      "cosine": -0.01114
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Kirov_Oblast_Zuevka_railway_station_asv2019-05_img2.jpg",
+      "prompt": "a photograph of factory chimneys with smoke rising behind a dark forest",
+      "label": 0,
+      "cosine": 0.10778
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Kirov_Oblast_Zuevka_railway_station_asv2019-05_img2.jpg",
+      "prompt": "a photograph of a woman harvesting wheat by hand in a golden field",
+      "label": 0,
+      "cosine": 0.01901
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Sailing_ship%27s_masts,_Charlestown_-_geograph.org.uk_-_1844369.jpg",
+      "prompt": "a photograph of a white lighthouse tower on a rocky coast with the keeper's house beside it",
+      "label": 0,
+      "cosine": 0.09047
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Sailing_ship%27s_masts,_Charlestown_-_geograph.org.uk_-_1844369.jpg",
+      "prompt": "a photograph of a black steam locomotive standing on the tracks next to green carriages",
+      "label": 0,
+      "cosine": 0.09524
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Sailing_ship%27s_masts,_Charlestown_-_geograph.org.uk_-_1844369.jpg",
+      "prompt": "a photograph of the tall masts and rigging of a sailing ship moored in a harbour",
+      "label": 1,
+      "cosine": 0.34862
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Sailing_ship%27s_masts,_Charlestown_-_geograph.org.uk_-_1844369.jpg",
+      "prompt": "a photograph looking down the nave of a gothic cathedral interior with rows of chairs",
+      "label": 0,
+      "cosine": 0.01589
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Sailing_ship%27s_masts,_Charlestown_-_geograph.org.uk_-_1844369.jpg",
+      "prompt": "a photograph of an old horse-drawn carriage with large spoked wheels on display",
+      "label": 0,
+      "cosine": 0.13614
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Sailing_ship%27s_masts,_Charlestown_-_geograph.org.uk_-_1844369.jpg",
+      "prompt": "a photograph of a suspension bridge lit up at night over a river",
+      "label": 0,
+      "cosine": 0.05231
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Sailing_ship%27s_masts,_Charlestown_-_geograph.org.uk_-_1844369.jpg",
+      "prompt": "a photograph of a blue mountain lake surrounded by green alpine slopes and peaks",
+      "label": 0,
+      "cosine": -0.04869
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Sailing_ship%27s_masts,_Charlestown_-_geograph.org.uk_-_1844369.jpg",
+      "prompt": "a photograph of a tabby cat standing in the snow looking at the camera",
+      "label": 0,
+      "cosine": 0.02946
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Sailing_ship%27s_masts,_Charlestown_-_geograph.org.uk_-_1844369.jpg",
+      "prompt": "a photograph of factory chimneys with smoke rising behind a dark forest",
+      "label": 0,
+      "cosine": 0.06889
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Sailing_ship%27s_masts,_Charlestown_-_geograph.org.uk_-_1844369.jpg",
+      "prompt": "a photograph of a woman harvesting wheat by hand in a golden field",
+      "label": 0,
+      "cosine": -0.00329
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:St_Marys_Cathedral_Nave_Edinburgh.jpg",
+      "prompt": "a photograph of a white lighthouse tower on a rocky coast with the keeper's house beside it",
+      "label": 0,
+      "cosine": -0.01875
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:St_Marys_Cathedral_Nave_Edinburgh.jpg",
+      "prompt": "a photograph of a black steam locomotive standing on the tracks next to green carriages",
+      "label": 0,
+      "cosine": 0.06635
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:St_Marys_Cathedral_Nave_Edinburgh.jpg",
+      "prompt": "a photograph of the tall masts and rigging of a sailing ship moored in a harbour",
+      "label": 0,
+      "cosine": 0.08463
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:St_Marys_Cathedral_Nave_Edinburgh.jpg",
+      "prompt": "a photograph looking down the nave of a gothic cathedral interior with rows of chairs",
+      "label": 1,
+      "cosine": 0.32933
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:St_Marys_Cathedral_Nave_Edinburgh.jpg",
+      "prompt": "a photograph of an old horse-drawn carriage with large spoked wheels on display",
+      "label": 0,
+      "cosine": 0.09547
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:St_Marys_Cathedral_Nave_Edinburgh.jpg",
+      "prompt": "a photograph of a suspension bridge lit up at night over a river",
+      "label": 0,
+      "cosine": 0.02121
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:St_Marys_Cathedral_Nave_Edinburgh.jpg",
+      "prompt": "a photograph of a blue mountain lake surrounded by green alpine slopes and peaks",
+      "label": 0,
+      "cosine": -0.02802
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:St_Marys_Cathedral_Nave_Edinburgh.jpg",
+      "prompt": "a photograph of a tabby cat standing in the snow looking at the camera",
+      "label": 0,
+      "cosine": 0.01592
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:St_Marys_Cathedral_Nave_Edinburgh.jpg",
+      "prompt": "a photograph of factory chimneys with smoke rising behind a dark forest",
+      "label": 0,
+      "cosine": 0.07055
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:St_Marys_Cathedral_Nave_Edinburgh.jpg",
+      "prompt": "a photograph of a woman harvesting wheat by hand in a golden field",
+      "label": 0,
+      "cosine": 0.00946
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Horse-drawn_carriages_in_Ch%C3%A2teau_de_Chambord_(1).jpg",
+      "prompt": "a photograph of a white lighthouse tower on a rocky coast with the keeper's house beside it",
+      "label": 0,
+      "cosine": 0.01723
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Horse-drawn_carriages_in_Ch%C3%A2teau_de_Chambord_(1).jpg",
+      "prompt": "a photograph of a black steam locomotive standing on the tracks next to green carriages",
+      "label": 0,
+      "cosine": 0.19595
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Horse-drawn_carriages_in_Ch%C3%A2teau_de_Chambord_(1).jpg",
+      "prompt": "a photograph of the tall masts and rigging of a sailing ship moored in a harbour",
+      "label": 0,
+      "cosine": 0.07762
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Horse-drawn_carriages_in_Ch%C3%A2teau_de_Chambord_(1).jpg",
+      "prompt": "a photograph looking down the nave of a gothic cathedral interior with rows of chairs",
+      "label": 0,
+      "cosine": 0.06145
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Horse-drawn_carriages_in_Ch%C3%A2teau_de_Chambord_(1).jpg",
+      "prompt": "a photograph of an old horse-drawn carriage with large spoked wheels on display",
+      "label": 1,
+      "cosine": 0.32324
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Horse-drawn_carriages_in_Ch%C3%A2teau_de_Chambord_(1).jpg",
+      "prompt": "a photograph of a suspension bridge lit up at night over a river",
+      "label": 0,
+      "cosine": -0.01009
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Horse-drawn_carriages_in_Ch%C3%A2teau_de_Chambord_(1).jpg",
+      "prompt": "a photograph of a blue mountain lake surrounded by green alpine slopes and peaks",
+      "label": 0,
+      "cosine": -0.06514
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Horse-drawn_carriages_in_Ch%C3%A2teau_de_Chambord_(1).jpg",
+      "prompt": "a photograph of a tabby cat standing in the snow looking at the camera",
+      "label": 0,
+      "cosine": -0.01077
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Horse-drawn_carriages_in_Ch%C3%A2teau_de_Chambord_(1).jpg",
+      "prompt": "a photograph of factory chimneys with smoke rising behind a dark forest",
+      "label": 0,
+      "cosine": 0.04146
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Horse-drawn_carriages_in_Ch%C3%A2teau_de_Chambord_(1).jpg",
+      "prompt": "a photograph of a woman harvesting wheat by hand in a golden field",
+      "label": 0,
+      "cosine": 0.01955
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Cincinnati-roebling-suspension-bridge.jpg",
+      "prompt": "a photograph of a white lighthouse tower on a rocky coast with the keeper's house beside it",
+      "label": 0,
+      "cosine": 0.09819
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Cincinnati-roebling-suspension-bridge.jpg",
+      "prompt": "a photograph of a black steam locomotive standing on the tracks next to green carriages",
+      "label": 0,
+      "cosine": 0.03376
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Cincinnati-roebling-suspension-bridge.jpg",
+      "prompt": "a photograph of the tall masts and rigging of a sailing ship moored in a harbour",
+      "label": 0,
+      "cosine": 0.17593
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Cincinnati-roebling-suspension-bridge.jpg",
+      "prompt": "a photograph looking down the nave of a gothic cathedral interior with rows of chairs",
+      "label": 0,
+      "cosine": 0.03893
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Cincinnati-roebling-suspension-bridge.jpg",
+      "prompt": "a photograph of an old horse-drawn carriage with large spoked wheels on display",
+      "label": 0,
+      "cosine": 0.0674
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Cincinnati-roebling-suspension-bridge.jpg",
+      "prompt": "a photograph of a suspension bridge lit up at night over a river",
+      "label": 1,
+      "cosine": 0.31591
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Cincinnati-roebling-suspension-bridge.jpg",
+      "prompt": "a photograph of a blue mountain lake surrounded by green alpine slopes and peaks",
+      "label": 0,
+      "cosine": -0.02898
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Cincinnati-roebling-suspension-bridge.jpg",
+      "prompt": "a photograph of a tabby cat standing in the snow looking at the camera",
+      "label": 0,
+      "cosine": -0.01577
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Cincinnati-roebling-suspension-bridge.jpg",
+      "prompt": "a photograph of factory chimneys with smoke rising behind a dark forest",
+      "label": 0,
+      "cosine": 0.10342
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Cincinnati-roebling-suspension-bridge.jpg",
+      "prompt": "a photograph of a woman harvesting wheat by hand in a golden field",
+      "label": 0,
+      "cosine": -0.02025
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Zagedan_Lakes,_Mountain_cirque,_Caucasus_Mountains.jpg",
+      "prompt": "a photograph of a white lighthouse tower on a rocky coast with the keeper's house beside it",
+      "label": 0,
+      "cosine": 0.02497
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Zagedan_Lakes,_Mountain_cirque,_Caucasus_Mountains.jpg",
+      "prompt": "a photograph of a black steam locomotive standing on the tracks next to green carriages",
+      "label": 0,
+      "cosine": 0.03915
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Zagedan_Lakes,_Mountain_cirque,_Caucasus_Mountains.jpg",
+      "prompt": "a photograph of the tall masts and rigging of a sailing ship moored in a harbour",
+      "label": 0,
+      "cosine": 0.02364
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Zagedan_Lakes,_Mountain_cirque,_Caucasus_Mountains.jpg",
+      "prompt": "a photograph looking down the nave of a gothic cathedral interior with rows of chairs",
+      "label": 0,
+      "cosine": 0.0291
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Zagedan_Lakes,_Mountain_cirque,_Caucasus_Mountains.jpg",
+      "prompt": "a photograph of an old horse-drawn carriage with large spoked wheels on display",
+      "label": 0,
+      "cosine": 0.02195
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Zagedan_Lakes,_Mountain_cirque,_Caucasus_Mountains.jpg",
+      "prompt": "a photograph of a suspension bridge lit up at night over a river",
+      "label": 0,
+      "cosine": 0.00843
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Zagedan_Lakes,_Mountain_cirque,_Caucasus_Mountains.jpg",
+      "prompt": "a photograph of a blue mountain lake surrounded by green alpine slopes and peaks",
+      "label": 1,
+      "cosine": 0.33206
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Zagedan_Lakes,_Mountain_cirque,_Caucasus_Mountains.jpg",
+      "prompt": "a photograph of a tabby cat standing in the snow looking at the camera",
+      "label": 0,
+      "cosine": -0.0068
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Zagedan_Lakes,_Mountain_cirque,_Caucasus_Mountains.jpg",
+      "prompt": "a photograph of factory chimneys with smoke rising behind a dark forest",
+      "label": 0,
+      "cosine": 0.02119
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Zagedan_Lakes,_Mountain_cirque,_Caucasus_Mountains.jpg",
+      "prompt": "a photograph of a woman harvesting wheat by hand in a golden field",
+      "label": 0,
+      "cosine": 0.01856
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Felis_catus-cat_on_snow.jpg",
+      "prompt": "a photograph of a white lighthouse tower on a rocky coast with the keeper's house beside it",
+      "label": 0,
+      "cosine": -0.0446
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Felis_catus-cat_on_snow.jpg",
+      "prompt": "a photograph of a black steam locomotive standing on the tracks next to green carriages",
+      "label": 0,
+      "cosine": -0.00386
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Felis_catus-cat_on_snow.jpg",
+      "prompt": "a photograph of the tall masts and rigging of a sailing ship moored in a harbour",
+      "label": 0,
+      "cosine": -0.02419
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Felis_catus-cat_on_snow.jpg",
+      "prompt": "a photograph looking down the nave of a gothic cathedral interior with rows of chairs",
+      "label": 0,
+      "cosine": -0.07542
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Felis_catus-cat_on_snow.jpg",
+      "prompt": "a photograph of an old horse-drawn carriage with large spoked wheels on display",
+      "label": 0,
+      "cosine": 0.00559
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Felis_catus-cat_on_snow.jpg",
+      "prompt": "a photograph of a suspension bridge lit up at night over a river",
+      "label": 0,
+      "cosine": -0.02264
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Felis_catus-cat_on_snow.jpg",
+      "prompt": "a photograph of a blue mountain lake surrounded by green alpine slopes and peaks",
+      "label": 0,
+      "cosine": -0.05146
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Felis_catus-cat_on_snow.jpg",
+      "prompt": "a photograph of a tabby cat standing in the snow looking at the camera",
+      "label": 1,
+      "cosine": 0.35264
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Felis_catus-cat_on_snow.jpg",
+      "prompt": "a photograph of factory chimneys with smoke rising behind a dark forest",
+      "label": 0,
+      "cosine": -0.03796
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Felis_catus-cat_on_snow.jpg",
+      "prompt": "a photograph of a woman harvesting wheat by hand in a golden field",
+      "label": 0,
+      "cosine": 0.03546
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Smoke_from_a_small_chimney_in_fog.jpg",
+      "prompt": "a photograph of a white lighthouse tower on a rocky coast with the keeper's house beside it",
+      "label": 0,
+      "cosine": 0.09801
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Smoke_from_a_small_chimney_in_fog.jpg",
+      "prompt": "a photograph of a black steam locomotive standing on the tracks next to green carriages",
+      "label": 0,
+      "cosine": 0.14433
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Smoke_from_a_small_chimney_in_fog.jpg",
+      "prompt": "a photograph of the tall masts and rigging of a sailing ship moored in a harbour",
+      "label": 0,
+      "cosine": 0.06281
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Smoke_from_a_small_chimney_in_fog.jpg",
+      "prompt": "a photograph looking down the nave of a gothic cathedral interior with rows of chairs",
+      "label": 0,
+      "cosine": -0.02173
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Smoke_from_a_small_chimney_in_fog.jpg",
+      "prompt": "a photograph of an old horse-drawn carriage with large spoked wheels on display",
+      "label": 0,
+      "cosine": 0.05562
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Smoke_from_a_small_chimney_in_fog.jpg",
+      "prompt": "a photograph of a suspension bridge lit up at night over a river",
+      "label": 0,
+      "cosine": 0.10567
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Smoke_from_a_small_chimney_in_fog.jpg",
+      "prompt": "a photograph of a blue mountain lake surrounded by green alpine slopes and peaks",
+      "label": 0,
+      "cosine": 0.06572
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Smoke_from_a_small_chimney_in_fog.jpg",
+      "prompt": "a photograph of a tabby cat standing in the snow looking at the camera",
+      "label": 0,
+      "cosine": 0.06609
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Smoke_from_a_small_chimney_in_fog.jpg",
+      "prompt": "a photograph of factory chimneys with smoke rising behind a dark forest",
+      "label": 1,
+      "cosine": 0.30064
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Smoke_from_a_small_chimney_in_fog.jpg",
+      "prompt": "a photograph of a woman harvesting wheat by hand in a golden field",
+      "label": 0,
+      "cosine": 0.0988
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Woman_harvesting_wheat,_Raisen_district,_Madhya_Pradesh,_India_ggia_version.jpg",
+      "prompt": "a photograph of a white lighthouse tower on a rocky coast with the keeper's house beside it",
+      "label": 0,
+      "cosine": -0.0097
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Woman_harvesting_wheat,_Raisen_district,_Madhya_Pradesh,_India_ggia_version.jpg",
+      "prompt": "a photograph of a black steam locomotive standing on the tracks next to green carriages",
+      "label": 0,
+      "cosine": -0.03681
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Woman_harvesting_wheat,_Raisen_district,_Madhya_Pradesh,_India_ggia_version.jpg",
+      "prompt": "a photograph of the tall masts and rigging of a sailing ship moored in a harbour",
+      "label": 0,
+      "cosine": -0.02005
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Woman_harvesting_wheat,_Raisen_district,_Madhya_Pradesh,_India_ggia_version.jpg",
+      "prompt": "a photograph looking down the nave of a gothic cathedral interior with rows of chairs",
+      "label": 0,
+      "cosine": -0.06557
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Woman_harvesting_wheat,_Raisen_district,_Madhya_Pradesh,_India_ggia_version.jpg",
+      "prompt": "a photograph of an old horse-drawn carriage with large spoked wheels on display",
+      "label": 0,
+      "cosine": 0.05174
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Woman_harvesting_wheat,_Raisen_district,_Madhya_Pradesh,_India_ggia_version.jpg",
+      "prompt": "a photograph of a suspension bridge lit up at night over a river",
+      "label": 0,
+      "cosine": -0.02984
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Woman_harvesting_wheat,_Raisen_district,_Madhya_Pradesh,_India_ggia_version.jpg",
+      "prompt": "a photograph of a blue mountain lake surrounded by green alpine slopes and peaks",
+      "label": 0,
+      "cosine": -0.06536
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Woman_harvesting_wheat,_Raisen_district,_Madhya_Pradesh,_India_ggia_version.jpg",
+      "prompt": "a photograph of a tabby cat standing in the snow looking at the camera",
+      "label": 0,
+      "cosine": 0.01054
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Woman_harvesting_wheat,_Raisen_district,_Madhya_Pradesh,_India_ggia_version.jpg",
+      "prompt": "a photograph of factory chimneys with smoke rising behind a dark forest",
+      "label": 0,
+      "cosine": -0.00882
+    },
+    {
+      "file": "https://commons.wikimedia.org/wiki/File:Woman_harvesting_wheat,_Raisen_district,_Madhya_Pradesh,_India_ggia_version.jpg",
+      "prompt": "a photograph of a woman harvesting wheat by hand in a golden field",
+      "label": 1,
+      "cosine": 0.34573
+    }
+  ]
+}

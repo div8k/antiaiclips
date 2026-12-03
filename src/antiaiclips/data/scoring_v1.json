@@ -1,0 +1,41 @@
+{
+  "scoring_version": "asset-fit-v1",
+  "weights": {
+    "visual_match": 45,
+    "source_support": 25,
+    "composition_fit": 20,
+    "native_quality": 10
+  },
+  "video_window_aggregation": {"mean": 0.7, "min": 0.3},
+  "composition": {
+    "retained_weight_with_title": 0.6,
+    "title_clarity_weight": 0.4,
+    "clarity_analysis_long_edge_px": 480,
+    "edge_threshold": 48,
+    "neighborhood_radius_px": 4,
+    "dense_neighborhood_fraction": 0.10
+  },
+  "source_support": {
+    "anchor_weights": {"quoted": 1.0, "proper_noun": 1.0, "date": 1.0, "term": 0.5},
+    "missing_data_value": 0.0,
+    "relation_window_years": {"_comment": "'after 1906' supports 1906..1916; 'before 1906' supports 1886..1906", "before": 20, "after": 10}
+  },
+  "catalog_ranking": {
+    "_comment": "Used only in --mode catalog. Not an Asset Fit Score; visual_match is absent.",
+    "source_support": 25,
+    "composition_fit": 20,
+    "native_quality": 10
+  },
+  "default_targets": {
+    "9:16": [1080, 1920],
+    "16:9": [1920, 1080],
+    "1:1": [1080, 1080],
+    "4:5": [1080, 1350],
+    "4:3": [1440, 1080],
+    "3:2": [1620, 1080],
+    "2:3": [1080, 1620],
+    "21:9": [2520, 1080]
+  },
+  "crop_positions": [0.0, 0.5, 1.0],
+  "rounding": "round_half_up to integer after taking the minimum across required formats"
+}

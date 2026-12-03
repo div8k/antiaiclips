@@ -1,0 +1,139 @@
+{
+ "batchcomplete": true,
+ "query": {
+  "normalized": [
+   {
+    "fromencoded": false,
+    "from": "File:A_Trip_Down_Market_Street_(1906).webm",
+    "to": "File:A Trip Down Market Street (1906).webm"
+   }
+  ],
+  "pages": [
+   {
+    "pageid": 169056329,
+    "ns": 6,
+    "title": "File:A Trip Down Market Street (1906).webm",
+    "imagerepository": "local",
+    "videoinfo": [
+     {
+      "timestamp": "2025-07-02T03:38:26Z",
+      "size": 3439292428,
+      "width": 3260,
+      "height": 2420,
+      "duration": 685.749,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/65/A_Trip_Down_Market_Street_%281906%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:A_Trip_Down_Market_Street_(1906).webm",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/169056329",
+      "sha1": "563779521cfa32d4990a858359769d4b7b3ef1aa",
+      "extmetadata": {
+       "DateTime": {
+        "value": "2025-07-02 03:38:26",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+       },
+       "ObjectName": {
+        "value": "A Trip Down Market Street (1906)",
+        "source": "mediawiki-metadata"
+       },
+       "ImageDescription": {
+        "value": "A Trip Down Market Street. (trimmed)",
+        "source": "commons-desc-page"
+       },
+       "DateTimeOriginal": {
+        "value": "1906",
+        "source": "commons-desc-page"
+       },
+       "Credit": {
+        "value": "<a href=\"//archive.org/details/MarketStreet19064KScan20181016\" class=\"extiw\" title=\"iarchive:MarketStreet19064KScan20181016\"><bdi class=\"description en\" lang=\"en\" dir=\"ltr\">Internet Archive identifier:</bdi> MarketStreet19064KScan20181016</a>",
+        "source": "commons-desc-page"
+       },
+       "Artist": {
+        "value": "Miles Brothers",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "Public domain",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "UsageTerms": {
+        "value": "Public domain",
+        "source": "commons-desc-page"
+       },
+       "AttributionRequired": {
+        "value": "false",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Copyrighted": {
+        "value": "False",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "pd",
+        "source": "commons-templates",
+        "hidden": ""
+       }
+      },
+      "mime": "video/webm",
+      "derivatives": [
+       {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/65/A_Trip_Down_Market_Street_%281906%29.webm/A_Trip_Down_Market_Street_%281906%29.webm.3x1080p.vp9.mpd",
+        "type": "application/dash+xml",
+        "transcodekey": "3x1080p.vp9.mpd",
+        "width": 1454,
+        "height": 1080,
+        "bandwidth": -1
+       },
+       {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/65/A_Trip_Down_Market_Street_%281906%29.webm/A_Trip_Down_Market_Street_%281906%29.webm.240p.vp9.webm",
+        "type": "video/webm; codecs=\"vp9, opus\"",
+        "transcodekey": "240p.vp9.webm",
+        "width": 324,
+        "height": 240,
+        "bandwidth": 230520
+       },
+       {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/65/A_Trip_Down_Market_Street_%281906%29.webm/A_Trip_Down_Market_Street_%281906%29.webm.360p.mpeg4.mov",
+        "type": "video/quicktime; codecs=\"mp4v\"",
+        "transcodekey": "360p.mpeg4.mov",
+        "width": 484,
+        "height": 360,
+        "bandwidth": 800600
+       },
+       {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/65/A_Trip_Down_Market_Street_%281906%29.webm/A_Trip_Down_Market_Street_%281906%29.webm.480p.vp9.webm",
+        "type": "video/webm; codecs=\"vp9, opus\"",
+        "transcodekey": "480p.vp9.webm",
+        "width": 646,
+        "height": 480,
+        "bandwidth": 801232
+       },
+       {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/65/A_Trip_Down_Market_Street_%281906%29.webm/A_Trip_Down_Market_Street_%281906%29.webm.1080p.vp9.webm",
+        "type": "video/webm; codecs=\"vp9, opus\"",
+        "transcodekey": "1080p.vp9.webm",
+        "width": 1454,
+        "height": 1080,
+        "bandwidth": 3178688
+       }
+      ]
+     }
+    ],
+    "contentmodel": "wikitext",
+    "pagelanguage": "en",
+    "pagelanguagehtmlcode": "en",
+    "pagelanguagedir": "ltr",
+    "touched": "2026-12-02T03:38:19Z",
+    "lastrevid": 1286817837,
+    "length": 1079
+   }
+  ]
+ }
+}

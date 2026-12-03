@@ -1,0 +1,129 @@
+{
+ "metadata": {
+  "identifier": "a-trip-down-market-street-1906",
+  "title": "A Trip Down Market Street (1906)",
+  "creator": "Miles Brothers",
+  "date": "1906",
+  "mediatype": "movies",
+  "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "publicdate": "2026-01-31 00:58:21",
+  "addeddate": "2026-01-31 00:58:21",
+  "subject": "Silent",
+  "collection": "opensource_movies",
+  "description": "(trimmed for fixture)"
+ },
+ "files": [
+  {
+   "name": "A Trip Down Market Street (1906).webm",
+   "source": "original",
+   "format": "WebM",
+   "size": "3439292428",
+   "md5": "f51045e70172794208ce6020679db5f9",
+   "sha1": "563779521cfa32d4990a858359769d4b7b3ef1aa",
+   "length": "685.75",
+   "width": "3260",
+   "height": "2420"
+  },
+  {
+   "name": "__ia_thumb.jpg",
+   "source": "original",
+   "format": "Item Tile",
+   "size": "9666",
+   "md5": "5ef82bda2ea7b71c15dc8a5f79cf7ed1",
+   "sha1": "e002cde12c4a7ba725b7c5d1c81f9f07d72ff658"
+  },
+  {
+   "name": "a-trip-down-market-street-1906.thumbs/A Trip Down Market Street (1906)_000001.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "size": "47374",
+   "md5": "53950b235aca08f0e9e2c258183d0bda",
+   "sha1": "3f4b38ca9070b279ac261295c2d2b4e2ec6c3228",
+   "original": "A Trip Down Market Street (1906).webm"
+  },
+  {
+   "name": "a-trip-down-market-street-1906.thumbs/A Trip Down Market Street (1906)_000030.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "size": "32556",
+   "md5": "29a250197b59ecb35cc272c2f70d6605",
+   "sha1": "e4b09396832be262df5a3c7491d16b73045afa20",
+   "original": "A Trip Down Market Street (1906).webm"
+  },
+  {
+   "name": "a-trip-down-market-street-1906.thumbs/A Trip Down Market Street (1906)_000060.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "size": "37384",
+   "md5": "e827de29dc219ff9247fc080d3c921b0",
+   "sha1": "03ae2537f8b53c0ceb548fe80e71544856bd4c37",
+   "original": "A Trip Down Market Street (1906).webm"
+  },
+  {
+   "name": "a-trip-down-market-street-1906.thumbs/A Trip Down Market Street (1906)_000090.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "size": "45630",
+   "md5": "f104d0c1e32065a8e8ecfd853b6ade7a",
+   "sha1": "fd4c80a4733640f9952b4402ef71f169d0e0dcd3",
+   "original": "A Trip Down Market Street (1906).webm"
+  },
+  {
+   "name": "a-trip-down-market-street-1906.thumbs/A Trip Down Market Street (1906)_000120.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "size": "47425",
+   "md5": "0aaeae71e34ce571c8afd7b075b7872e",
+   "sha1": "2ff0614c879da4a509d143c7fe536381c08aa487",
+   "original": "A Trip Down Market Street (1906).webm"
+  },
+  {
+   "name": "a-trip-down-market-street-1906.thumbs/A Trip Down Market Street (1906)_000150.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "size": "44470",
+   "md5": "9ef2a8375c157ba29bb0fe708c8f89a3",
+   "sha1": "dbe828c68c6c23993462c7d01082fcc3e57b32ae",
+   "original": "A Trip Down Market Street (1906).webm"
+  },
+  {
+   "name": "a-trip-down-market-street-1906.thumbs/A Trip Down Market Street (1906)_000180.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "size": "42675",
+   "md5": "1716521820537493bd6d2c90a20e47c6",
+   "sha1": "0e3302d7bf2d3ee2fd5d8ae40677d130170e6ad0",
+   "original": "A Trip Down Market Street (1906).webm"
+  },
+  {
+   "name": "a-trip-down-market-street-1906.thumbs/A Trip Down Market Street (1906)_000210.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "size": "52566",
+   "md5": "11b04d17d326977963b57759a2898db3",
+   "sha1": "6c2208ac69881ad41afdc117c6f8fa946b65362c",
+   "original": "A Trip Down Market Street (1906).webm"
+  },
+  {
+   "name": "a-trip-down-market-street-1906.thumbs/A Trip Down Market Street (1906)_000240.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "size": "52110",
+   "md5": "d1c48738b968e55e7cc7588ccfe2876f",
+   "sha1": "3aa77dc1384d7d4542d6b1250bf1f084f5c54c97",
+   "original": "A Trip Down Market Street (1906).webm"
+  },
+  {
+   "name": "a-trip-down-market-street-1906.thumbs/A Trip Down Market Street (1906)_000270.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "size": "51044",
+   "md5": "c776594950cd200fa58461f484b9b4b8",
+   "sha1": "ea23303d218ce90793cf92787b8afa599c7d6657",
+   "original": "A Trip Down Market Street (1906).webm"
+  }
+ ],
+ "item_last_updated": 1769822692,
+ "server": "ia600406.us.archive.org",
+ "dir": "/14/items/a-trip-down-market-street-1906"
+}

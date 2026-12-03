@@ -1,6 +1,6 @@
 # AntiAIClips — Disclaimer, limitation of liability and terms of use
 
-_Last updated: 3 December 2026. Applies to AntiAIClips's source code, packages, the Claude Code skill, the documentation, the demo video and any output the software produces. By installing, running or redistributing AntiAIClips you accept these terms. If you do not accept them, do not use the software._
+_Last updated: 3 December 2026. Applies to AntiAIClips's source code, packages, the Claude Code skill, the documentation and any output the software produces. By installing, running or redistributing AntiAIClips you accept these terms. If you do not accept them, do not use the software._
 
 AntiAIClips is free, open-source software maintained by volunteers ("the authors"). It finds media that **other people** published on third-party services, applies an automated scoring and rules engine to it, and saves copies on your computer. It does not own, license, host, clear or vouch for any of that media.
 
@@ -56,10 +56,6 @@ AntiAIClips has no telemetry and sends no data to the authors. When you search, 
 
 AntiAIClips downloads files from the internet and runs FFmpeg on them. It sanitises file names, contains writes inside the folder you choose, and treats remote text as untrusted, but no software is free of vulnerabilities. Run it on material and in folders you are comfortable with, keep FFmpeg updated, and review outputs before use.
 
-## 12. Demo media
-
-The demo video in `docs/demo/` contains third-party archival media used under the terms listed in `docs/demo/credits.md`. Those terms apply to that media; the MIT license covers only the project's original code and text.
-
-## 13. General
+## 12. General
 
 These terms supplement the MIT License in `LICENSE`; where they overlap, the more protective provision for the authors applies to the extent permitted by law. Some jurisdictions do not allow certain warranty exclusions or liability limits, so some of the above may not apply to you; in that case they apply to the fullest extent allowed. If any provision is held unenforceable, the rest remain in effect. The authors have no obligation to provide support, updates or fixes, and may change these terms in later versions.

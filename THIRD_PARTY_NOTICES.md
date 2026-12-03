@@ -17,6 +17,5 @@ AntiAIClips' own code is MIT-licensed (see `LICENSE`). It vendors **no** third-p
 
 - **Provider metadata** (Internet Archive, Wikimedia Commons) is fetched at run time under each provider's terms. Test fixtures in `tests/fixtures/` hold small, trimmed excerpts of real API responses (identifiers, file lists, license fields), with free-text descriptions replaced.
 - **Media** found or exported by the tool keeps the terms recorded on its source page. AntiAIClips' MIT license does not apply to it.
-- **Demo media** in `docs/demo/`: see `docs/demo/credits.md`.
 
 Not affiliated with or endorsed by any project or organization named here. All trademarks belong to their owners.

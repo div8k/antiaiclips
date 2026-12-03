@@ -1,10 +1,6 @@
 # AntiAIClips
 
-**Real archival footage and photos, not AI-generated stand-ins.** Ask for a shot. Get the actual crop, the reason it ranked, and a ready-to-edit file with its credit.** AntiAIClips is a local-first Claude Code skill and CLI. It searches the Internet Archive and Wikimedia Commons for real archival photos and video, scores each candidate *in the format you need* (a 9:16 cover with room for a title can outrank a beautiful landscape), and exports the exact frame range and crop with a credits file. Ranking runs on your machine with inspectable weights. You don't need an account, a paid API, or a model key.
-
-<a href="docs/demo/antiaiclips-demo.mp4"><img src="docs/demo/antiaiclips-poster.jpg" alt="Watch AntiAIClips find, score, and export archival footage (54-second video)" width="720"></a>
-
-[▶ Watch the 54-second demo video](docs/demo/antiaiclips-demo.mp4) · [Short preview clip](docs/demo/antiaiclips-preview.mp4) · [Read the transcript](docs/demo/transcript.md) · [Media credits](docs/demo/credits.md)
+**Real archival footage and photos, not AI-generated stand-ins.** Ask for a shot. Get the actual crop, the reason it ranked, and a ready-to-edit file with its credit. AntiAIClips is a local-first Claude Code skill and CLI. It searches the Internet Archive and Wikimedia Commons for real archival photos and video, scores each candidate *in the format you need* (a 9:16 cover with room for a title can outrank a beautiful landscape), and exports the exact frame range and crop with a credits file. Ranking runs on your machine with inspectable weights. You don't need an account, a paid API, or a model key.
 
 > **About the name:** AntiAIClips searches real archives (photos and films that people actually shot) instead of generating images. It does **not** guarantee that a result contains no AI-generated or AI-altered material: archive uploads can be AI-upscaled, colorized or otherwise changed, and the tool flags this only when the source record says so. The tool also uses a local AI model (OpenCLIP) to *rank* results; it never generates or alters media.
 >
@@ -112,7 +108,7 @@ antiaiclips pull runs/market-photo/manifest.json --rank 1 --out edit/assets/phot
 
 Open `runs/*/index.html` to see the contact sheet. Add `--json` to any command for one machine-readable object on stdout (`status`, real output paths, counts, warnings, stable result IDs); progress goes to stderr. `status` separates a successful `empty` search from `provider_outage` and `partial`. `pull` accepts `--rank N` (frozen in the manifest) or `--id oc-…`. It is safe to repeat (`already_exported`). It re-checks the source record and stops with `upstream_changed` if the file or its terms changed.
 
-Real output from the demo run (files from `pull`):
+Real output from an example run of the San Francisco brief (files from `pull`):
 
 ```text
 edit/assets/video/a-trip-down-market-street-before-the-fir--9x16.mp4    606×1080   5.000 s  [00:00:55.000, 00:01:00.000)
@@ -201,7 +197,7 @@ pytest
 ANTIAICLIPS_LIVE=1 pytest -m live
 ```
 
-The demo is rebuilt from a verified run with `python scripts/record_demo_run.py --project <empty dir> --cold` followed by `python scripts/make_demo.py --run-dir <that dir>`.
+Optional: `python scripts/record_demo_run.py --project <empty dir> --cold` runs the full example workflow end to end, and `python scripts/make_demo.py --run-dir <that dir>` renders a local walkthrough video from it into `docs/demo/` (ignored by git).
 
 ## License
 

@@ -10,3 +10,4 @@ edit/
 *.tmp
 .tmp-*
 calibration/thumbnails.jpg
+docs/demo/

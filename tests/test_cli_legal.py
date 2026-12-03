@@ -64,12 +64,10 @@ def test_help_examples_match_readme():
         assert flag in readme
 
 
-def test_readme_demo_links_exist():
+def test_readme_relative_links_exist():
     readme = (ROOT / "README.md").read_text()
-    links = re.findall(r"\]\((docs/demo/[^)]+)\)", readme)
-    assert {"docs/demo/antiaiclips-demo.mp4", "docs/demo/transcript.md", "docs/demo/credits.md"} <= set(links)
-    for l in links:
-        assert (ROOT / l).exists(), l
+    for link in re.findall(r"\]\(((?!https?:|#)[^)]+)\)", readme):
+        assert (ROOT / link.split("#")[0]).exists(), link
 
 
 def test_contact_sheet_escapes_remote_text(tmp_path):

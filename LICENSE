@@ -22,6 +22,6 @@ SOFTWARE.
 
 ---------------------------------------------------------------------------
 Scope: this license covers AntiAIClips' original source code and text only.
-It does not cover third-party media (including the archival media in
-docs/demo/), model weights, or dependencies, which keep their own terms;
-see THIRD_PARTY_NOTICES.md and docs/demo/credits.md. See also DISCLAIMER.md.
+It does not cover third-party media, model weights, or dependencies,
+which keep their own terms; see THIRD_PARTY_NOTICES.md. See also
+DISCLAIMER.md.

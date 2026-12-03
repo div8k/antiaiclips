@@ -29,7 +29,13 @@ How it relates to existing tools: [Clypmint](https://github.com/Clypmint/clypmin
 
 ## Install
 
-Requires Python 3.11+ and FFmpeg (`brew install ffmpeg`, `apt install ffmpeg`, or add the `[ffmpeg]` extra below).
+Requires Python 3.11+ and FFmpeg (`brew install ffmpeg`, `apt install ffmpeg`, or add the `[ffmpeg]` extra below). The steps use [pipx](https://pipx.pypa.io/), which installs command-line tools into their own isolated environment. If `pipx` is not found, install it first (once per machine) and open a new terminal:
+
+```bash
+python3 -m pip install --user pipx && python3 -m pipx ensurepath
+```
+
+(or `brew install pipx` with Homebrew). Prefer no pipx? See [Install without pipx](#install-without-pipx) below.
 
 ```bash
 git clone https://github.com/div8k/antiaiclips.git && cd antiaiclips
@@ -52,7 +58,21 @@ antiaiclips doctor
 - No system FFmpeg? Use `pipx install '.[vision,ffmpeg]'`, which fetches static FFmpeg/ffprobe builds.
 - `install-skill` copies the skill to `~/.claude/skills/antiaiclips/`. Use `--project <dir>` to install it into one project's `.claude/skills/` instead.
 
-**Uninstall:** `pipx uninstall antiaiclips`, then `rm -rf ~/.claude/skills/antiaiclips ~/.cache/antiaiclips`. The model weights live in the Hugging Face cache (`~/.cache/huggingface/hub/models--laion--CLIP-ViT-B-32-laion2B-s34B-b79K`).
+### Install without pipx
+
+A plain virtual environment works too. The skill needs `antiaiclips` on your `PATH`, so link it into a folder that is on it, such as `~/.local/bin`:
+
+```bash
+python3 -m venv ~/.antiaiclips && ~/.antiaiclips/bin/pip install '.[vision,ffmpeg]'
+```
+
+```bash
+mkdir -p ~/.local/bin && ln -sf ~/.antiaiclips/bin/antiaiclips ~/.local/bin/antiaiclips && antiaiclips install-skill
+```
+
+If `antiaiclips` is still "not found", add `export PATH="$HOME/.local/bin:$PATH"` to `~/.zshrc` and open a new terminal.
+
+**Uninstall:** `pipx uninstall antiaiclips` (or `rm -rf ~/.antiaiclips ~/.local/bin/antiaiclips`), then `rm -rf ~/.claude/skills/antiaiclips ~/.cache/antiaiclips`. The model weights live in the Hugging Face cache (`~/.cache/huggingface/hub/models--laion--CLIP-ViT-B-32-laion2B-s34B-b79K`).
 
 ## Use it from Claude Code
 

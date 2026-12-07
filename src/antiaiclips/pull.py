@@ -227,7 +227,12 @@ def _pull_video(c, http: Http, out_dir: Path, base: str, keep_audio: bool, upsca
         ex = c["export_rendition"]
         pv = c["preview"]
         src = proxy.url_for(ex["url"])
-        ex_info = probe(src)
+        try:
+            ex_info = probe(src)
+        except MediaError as e:
+            why = proxy.summary(ex["url"])
+            raise PullError(f"could not read the export rendition: {e}" + (f" — upstream: {why}" if why else ""),
+                            status="export_failed", detail={"proxy_events": proxy.events[-20:]})
         pv_dur = (c.get("preview_probe") or {}).get("duration_s")
         tl_ok = pv_dur is None or ex_info["duration_s"] is None or abs(ex_info["duration_s"] - pv_dur) <= max(0.25, 0.002 * pv_dur)
         timeline = {"preview_rendition": pv.get("name"), "export_rendition": ex.get("name"),
@@ -249,7 +254,14 @@ def _pull_video(c, http: Http, out_dir: Path, base: str, keep_audio: bool, upsca
                 w, h = max(2, int(w * s) // 2 * 2), max(2, int(h * s) // 2 * 2)
             path = contained_path(out_dir, f"{base}--{aspect_tag(a)}.mp4")
             progress("export_clip", format=a, start=start, end=end, px=f"{w}x{h}")
-            export_clip(src, start, end, rec["crop"], w, h, path, keep_audio=keep_audio)
+            try:
+                export_clip(src, start, end, rec["crop"], w, h, path, keep_audio=keep_audio)
+            except MediaError as e:
+                why = proxy.summary(ex["url"])
+                raise PullError(f"could not export {path.name}: {e}" + (f" — upstream: {why}" if why else "")
+                                + (". The source server is rate-limiting; wait a minute and run the same pull again."
+                                   if "429" in why else ""), status="export_failed",
+                                detail={"proxy_events": proxy.events[-20:]})
             v = verify_export(path, end - start, w, h)
             if not v["ok"]:
                 path.unlink(missing_ok=True)

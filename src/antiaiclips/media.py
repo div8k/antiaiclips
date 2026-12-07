@@ -9,10 +9,14 @@ from __future__ import annotations
 import io
 import json
 import os
+import random
 import shutil
 import subprocess
 import threading
+import time
 import uuid
+from email.utils import parsedate_to_datetime
+from urllib.parse import urlparse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -62,12 +66,32 @@ def _need(name: str) -> str:
 
 
 # -- byte-counting range proxy -------------------------------------------------
+RETRY_STATUSES = (429, 500, 502, 503, 504)
+PROXY_MAX_ATTEMPTS = 6        # per upstream request: 1 try + 5 retries
+PROXY_BACKOFF_BASE_S = 1.0    # 1, 2, 4, 8, 16 s (x0.75-1.25 jitter) when no Retry-After
+PROXY_MAX_WAIT_S = 30.0       # cap on any single wait, including Retry-After
+_STATUS_TEXT = {429: "429 Too Many Requests", 500: "500 Internal Server Error", 502: "502 Bad Gateway",
+                503: "503 Service Unavailable", 504: "504 Gateway Timeout"}
+
+
 class RangeProxy:
     """Local HTTP proxy for FFmpeg. Counts bytes into a ByteBudget, refuses to stream
-    when the upstream ignores a Range request, and aborts when the budget runs out."""
+    when the upstream ignores a Range request, and aborts when the budget runs out.
 
-    def __init__(self, budget: ByteBudget):
+    Upstream throttling (429) and transient 5xx answers are retried with a pause
+    (Retry-After when given, else exponential backoff with jitter) before FFmpeg sees
+    them, and request starts are limited per host, because one FFmpeg seek fires a
+    burst of Range requests and a single rejected one makes the seek fail."""
+
+    def __init__(self, budget: ByteBudget, max_attempts: int | None = None, max_wait_s: float | None = None,
+                 per_host: int = 2, backoff_base_s: float | None = None):
         self.budget = budget
+        self.max_attempts = max_attempts or PROXY_MAX_ATTEMPTS
+        self.max_wait_s = max_wait_s if max_wait_s is not None else PROXY_MAX_WAIT_S
+        self.backoff_base_s = backoff_base_s if backoff_base_s is not None else PROXY_BACKOFF_BASE_S
+        self._host_sems: dict[str, threading.Semaphore] = {}
+        self._per_host = per_host
+        self._lock = threading.Lock()
         self.routes: dict[str, str] = {}
         self.events: list[dict] = []
         self.bytes_by_route: dict[str, int] = {}
@@ -91,11 +115,8 @@ class RangeProxy:
                 rng = self.headers.get("Range")
                 if rng:
                     hdrs["Range"] = rng
-                try:
-                    up = proxy.session.request("HEAD" if head else "GET", url, headers=hdrs, stream=True,
-                                               timeout=30, allow_redirects=True)
-                except requests.RequestException as e:
-                    proxy.events.append({"event": "upstream_error", "url": url, "error": str(e)[:200]})
+                up = proxy._fetch("HEAD" if head else "GET", url, hdrs)
+                if up is None:
                     self.send_error(502)
                     return
                 start = 0
@@ -110,6 +131,8 @@ class RangeProxy:
                     self.send_error(416, "upstream ignored Range")
                     return
                 if up.status_code >= 400:
+                    proxy.events.append({"event": "upstream_status", "url": url, "status": up.status_code,
+                                         "range": rng, "gave_up_after_retries": up.status_code in RETRY_STATUSES})
                     self.send_error(up.status_code)
                     up.close()
                     return
@@ -142,6 +165,65 @@ class RangeProxy:
         self.server.daemon_threads = True
         self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
         self.thread.start()
+
+    def _sem(self, url: str) -> threading.Semaphore:
+        host = urlparse(url).netloc
+        with self._lock:
+            if host not in self._host_sems:
+                self._host_sems[host] = threading.Semaphore(self._per_host)
+            return self._host_sems[host]
+
+    def _fetch(self, method: str, url: str, hdrs: dict):
+        """Start one upstream request, retrying throttled/transient answers. Returns the
+        response (possibly a final 4xx/5xx) or None after repeated network errors."""
+        last_exc = None
+        for attempt in range(1, self.max_attempts + 1):
+            try:
+                with self._sem(url):  # limits concurrent request starts, not the body transfer
+                    up = self.session.request(method, url, headers=hdrs, stream=True, timeout=30, allow_redirects=True)
+            except requests.RequestException as e:
+                last_exc = e
+                up = None
+            if up is not None and up.status_code not in RETRY_STATUSES:
+                return up
+            if attempt == self.max_attempts:
+                if up is None:
+                    self.events.append({"event": "upstream_error", "url": url, "error": str(last_exc)[:200],
+                                        "attempts": attempt})
+                return up
+            wait = _retry_wait(up.headers.get("Retry-After") if up is not None else None, attempt,
+                               self.backoff_base_s, self.max_wait_s)
+            self.events.append({"event": "throttled" if up is not None and up.status_code == 429 else "retry",
+                                "url": url, "status": up.status_code if up is not None else None,
+                                "attempt": attempt, "wait_s": round(wait, 2), "range": hdrs.get("Range")})
+            if up is not None:
+                up.close()
+            time.sleep(wait)
+        return None
+
+    def summary(self, url: str | None = None) -> str:
+        """Human-readable account of upstream trouble (optionally for one URL), for error messages."""
+        evs = [e for e in self.events if url is None or e.get("url") == url]
+        thr = [e for e in evs if e["event"] in ("throttled", "retry")]
+        final = [e for e in evs if e["event"] == "upstream_status"]
+        neterr = [e for e in evs if e["event"] == "upstream_error"]
+        parts = []
+        if thr:
+            codes = sorted({e["status"] for e in thr if e.get("status")})
+            parts.append(f"the server answered {', '.join(_STATUS_TEXT.get(c, str(c)) for c in codes) or 'with errors'} "
+                         f"{len(thr)} time(s) and was retried")
+        if final:
+            codes = sorted({e["status"] for e in final})
+            gave_up = [e for e in final if e.get("gave_up_after_retries")]
+            parts.append(f"{len(final)} request(s) still failed with {', '.join(_STATUS_TEXT.get(c, str(c)) for c in codes)}"
+                         + (f" after {self.max_attempts} attempts" if gave_up else ""))
+        if neterr:
+            parts.append(f"{len(neterr)} request(s) failed with network errors")
+        for ev, msg in (("range_ignored", "the server ignored a byte-range request"),
+                        ("budget_exceeded", "the byte budget ran out")):
+            if any(e["event"] == ev for e in evs):
+                parts.append(msg)
+        return "; ".join(parts)
 
     def url_for(self, remote: str) -> str:
         if remote.startswith(("/", "file:")) or Path(remote).exists():
@@ -215,6 +297,18 @@ def probe(src: str, timeout: int = 60) -> dict:
 
 
 # -- frame sampling --------------------------------------------------------------
+def _retry_wait(retry_after: str | None, attempt: int, base: float, cap: float) -> float:
+    if retry_after:
+        try:
+            return min(cap, max(0.0, float(retry_after)))
+        except ValueError:
+            try:
+                return min(cap, max(0.0, parsedate_to_datetime(retry_after).timestamp() - time.time()))
+            except Exception:
+                pass
+    return min(cap, base * 2 ** (attempt - 1)) * (0.75 + 0.5 * random.random())
+
+
 def _square_pixels_filter() -> str:
     # Normalise to square pixels; FFmpeg applies display rotation automatically.
     return "scale=trunc(iw*sar/2)*2:ih,setsar=1"
@@ -295,6 +389,23 @@ def _split_png_stream(data: bytes) -> list[Image.Image]:
 
 
 # -- export ----------------------------------------------------------------------
+def _check_encoded(r, tmp: Path, what: str) -> None:
+    """FFmpeg can exit 0 after a failed seek and leave an empty container. Treat an
+    output with nothing encoded as a failure and keep FFmpeg's own reason."""
+    err = (r.stderr or "").strip()
+    empty_msg = "Output file is empty" in err or "nothing was encoded" in err
+    has_video = False
+    if tmp.exists() and tmp.stat().st_size > 0 and not empty_msg:
+        try:
+            has_video = probe(str(tmp), timeout=60)["width"] > 0
+        except MediaError:
+            has_video = False
+    if r.returncode != 0 or empty_msg or not has_video:
+        lines = [l for l in err.splitlines() if l.strip()]
+        reason = " | ".join(lines[-6:]) if lines else f"exit code {r.returncode}"
+        raise MediaError(f"{what}: FFmpeg encoded no video ({reason[-600:]})")
+
+
 def export_clip(src: str, start: float, end: float, crop: dict, out_w: int, out_h: int,
                 dest: Path, keep_audio: bool = False, timeout: int = 900) -> None:
     """Accurate-seek, crop (normalised, display-oriented), scale, H.264/yuv420p, faststart.
@@ -305,7 +416,7 @@ def export_clip(src: str, start: float, end: float, crop: dict, out_w: int, out_
           f"crop=trunc(iw*{W:.6f}/2)*2:trunc(ih*{H:.6f}/2)*2:trunc(iw*{L:.6f}):trunc(ih*{T:.6f}),"
           f"scale={out_w}:{out_h}:flags=lanczos,setsar=1,format=yuv420p")
     tmp = dest.with_name(f".tmp-{uuid.uuid4().hex[:8]}-{dest.name}")
-    cmd = [ffmpeg, "-hide_banner", "-nostdin", "-loglevel", "error", "-y",
+    cmd = [ffmpeg, "-hide_banner", "-nostdin", "-loglevel", "warning", "-y",
            *_net(src), "-ss", f"{start:.3f}", "-i", src, "-t", f"{end - start:.3f}",
            "-map", "0:v:0", "-vf", vf, "-c:v", "libx264", "-preset", "medium", "-crf", "18",
            "-fps_mode", "cfr", "-movflags", "+faststart"]
@@ -319,8 +430,7 @@ def export_clip(src: str, start: float, end: float, crop: dict, out_w: int, out_
             r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
         except subprocess.TimeoutExpired:
             raise MediaError(f"ffmpeg export timed out after {timeout}s")
-        if r.returncode != 0:
-            raise MediaError(f"ffmpeg export failed: {r.stderr.strip()[-400:]}")
+        _check_encoded(r, tmp, "export failed")
         os.replace(tmp, dest)
     finally:
         if tmp.exists():
@@ -334,7 +444,7 @@ def make_preview_clip(src: str, start: float, end: float, crop: dict, dest: Path
     vf = (f"{_square_pixels_filter()},crop=trunc(iw*{W:.6f}/2)*2:trunc(ih*{H:.6f}/2)*2:trunc(iw*{L:.6f}):trunc(ih*{T:.6f}),"
           f"scale=-2:{height},format=yuv420p")
     tmp = dest.with_name(f".tmp-{dest.name}")
-    cmd = [ffmpeg, "-hide_banner", "-nostdin", "-loglevel", "error", "-y", *_net(src), "-ss", f"{start:.3f}", "-i", src,
+    cmd = [ffmpeg, "-hide_banner", "-nostdin", "-loglevel", "warning", "-y", *_net(src), "-ss", f"{start:.3f}", "-i", src,
            "-t", f"{end - start:.3f}", "-an", "-vf", vf, "-c:v", "libx264", "-preset", "veryfast", "-crf", "26",
            "-movflags", "+faststart", str(tmp)]
     try:
@@ -343,10 +453,12 @@ def make_preview_clip(src: str, start: float, end: float, crop: dict, dest: Path
         if tmp.exists():
             tmp.unlink()
         raise MediaError("preview clip timed out")
-    if r.returncode != 0:
+    try:
+        _check_encoded(r, tmp, "preview clip failed")
+    except MediaError:
         if tmp.exists():
             tmp.unlink()
-        raise MediaError(f"preview clip failed: {r.stderr.strip()[-300:]}")
+        raise
     os.replace(tmp, dest)
 
 

@@ -256,3 +256,97 @@ def test_window_scoring_flags_cut_via_full_rate_scene_score(tmp_path):
     w2 = S._score_window(c, str(v), 0.0, 3.0, S.parse_brief("x"), [{"aspect": "16:9", "target": (1920, 1080)}],
                          None, None, 320, 240, frames=clean)
     assert not w2["scene_cut"]
+
+
+# -- upstream throttling (Wikimedia 429 during FFmpeg's seek burst) -------------------
+def _flaky_route(body: bytes, fail_first: int, status: int = 429, persistent_after: int | None = None):
+    """Answer Range requests with `status` for the first `fail_first` attempts of each
+    distinct byte range (or for every range request after `persistent_after` calls)."""
+    seen: dict[str, int] = {}
+    calls = {"n": 0, "throttled": 0}
+
+    def route(h):
+        rng = h.headers.get("Range")
+        if rng:
+            calls["n"] += 1
+            seen[rng] = seen.get(rng, 0) + 1
+            if seen[rng] <= fail_first or (persistent_after is not None and calls["n"] > persistent_after):
+                calls["throttled"] += 1
+                return status, {"Content-Type": "text/plain", "Retry-After": "0"}, b"slow down"
+        return 200, {"Content-Type": "video/mp4", "Accept-Ranges": "bytes"}, body
+    route.calls = calls
+    return route
+
+
+@pytest.fixture
+def fast_retries(monkeypatch):
+    from antiaiclips import media
+    monkeypatch.setattr(media, "PROXY_BACKOFF_BASE_S", 0.01)
+    monkeypatch.setattr(media, "PROXY_MAX_WAIT_S", 0.05)
+
+
+def test_proxy_retries_429_so_seek_and_export_succeed(tmp_path, server, fast_retries):
+    v = make_video(tmp_path / "v.mp4", 8, size="640x360")
+    route = _flaky_route(v.read_bytes(), fail_first=1)  # every distinct range is refused once
+    server.routes["/v.mp4"] = route
+    px = RangeProxy(ByteBudget(50 * v.stat().st_size))
+    try:
+        src = px.url_for(server.base + "/v.mp4")
+        out = tmp_path / "o.mp4"
+        export_clip(src, 5.0, 7.0, scoring.crop_box(640, 360, "9:16"), 202, 360, out)
+        assert verify_export(out, 2.0, 202, 360)["ok"]
+        assert route.calls["throttled"] > 0
+        assert any(e["event"] == "throttled" for e in px.events)
+        assert not any(e["event"] == "upstream_status" for e in px.events)  # nothing reached FFmpeg as an error
+    finally:
+        px.close()
+
+
+def test_proxy_honours_retry_after_and_5xx(tmp_path, server, fast_retries):
+    v = make_video(tmp_path / "v.mp4", 4)
+    server.routes["/v.mp4"] = _flaky_route(v.read_bytes(), fail_first=2, status=503)
+    px = RangeProxy(ByteBudget(50 * v.stat().st_size))
+    try:
+        assert probe(px.url_for(server.base + "/v.mp4"))["duration_s"] == pytest.approx(4, abs=0.1)
+        assert any(e["event"] == "retry" and e["status"] == 503 for e in px.events)
+    finally:
+        px.close()
+
+
+def test_persistent_429_fails_loudly_with_real_reason(tmp_path, server, fast_retries):
+    v = make_video(tmp_path / "v.mp4", 8, size="640x360")
+    server.routes["/v.mp4"] = _flaky_route(v.read_bytes(), fail_first=0, persistent_after=2)
+    px = RangeProxy(ByteBudget(50 * v.stat().st_size), max_attempts=2)
+    out = tmp_path / "o.mp4"
+    try:
+        with pytest.raises(MediaError) as e:
+            export_clip(px.url_for(server.base + "/v.mp4"), 5.0, 7.0, scoring.crop_box(640, 360, "16:9"), 640, 360, out)
+        assert "encoded no video" in str(e.value) or "export failed" in str(e.value)
+        why = px.summary(server.base + "/v.mp4")
+        assert "429 Too Many Requests" in why and "after 2 attempts" in why
+    finally:
+        px.close()
+    assert not out.exists() and not list(tmp_path.glob(".tmp-*"))  # no 261-byte husk left behind
+
+
+def test_empty_ffmpeg_output_is_an_error_not_a_file(tmp_path):
+    """FFmpeg exits 0 and writes an empty MP4 when the seek lands past the data."""
+    v = make_video(tmp_path / "short.mp4", 3)
+    out = tmp_path / "o.mp4"
+    with pytest.raises(MediaError, match="encoded no video"):
+        export_clip(str(v), 30.0, 35.0, scoring.crop_box(320, 240, "16:9"), 320, 180, out)
+    assert not out.exists()
+
+
+def test_pull_reports_throttling_instead_of_no_video_stream(tmp_path, server, fast_retries, monkeypatch):
+    from antiaiclips import media
+    monkeypatch.setattr(media, "PROXY_MAX_ATTEMPTS", 2)
+    v = make_video(tmp_path / "src.mp4", 5, size="640x360")
+    server.routes["/src"] = _flaky_route(v.read_bytes(), fail_first=0, persistent_after=3)
+    m = _manifest(tmp_path, server, kind="video", w=640, h=360)
+    with pytest.raises(PullError) as e:
+        run_pull(m, tmp_path / "out", rank=1, skip_recheck=True)
+    msg = str(e.value)
+    assert e.value.status == "export_failed"
+    assert "429 Too Many Requests" in msg and "run the same pull again" in msg
+    assert "no video stream" not in msg

@@ -13,7 +13,7 @@ from . import legal, scoring
 from .brief import parse_brief
 from .config import MANIFEST_SCHEMA, MODEL, VERSION, Options
 from .http import BudgetExceeded, Http, ProviderError
-from .media import MediaError, RangeProxy, make_preview_clip, probe, sample_frames, sample_window
+from .media import MediaError, RangeProxy, make_preview_clip, probe, sample_window
 from .providers import internet_archive as ia
 from .providers import wikimedia_commons as wc
 from .providers.base import now_iso
@@ -160,7 +160,8 @@ def run_search(text: str, opts: Options, out_dir: Path) -> dict:
                     remaining = max(1, len([x for x in to_analyze if "analysis" not in x]))
                     _analyze_video(c, brief, formats, zone, scorer, http, proxy, out_dir, opts, remaining)
             except (MediaError, ProviderError, BudgetExceeded, OSError) as e:
-                c["analysis"] = {"status": "failed", "error": str(e)[:300]}
+                why = proxy.summary((c.get("preview") or {}).get("url")) if proxy else ""
+                c["analysis"] = {"status": "failed", "error": str(e)[:300] + (f" — upstream: {why}" if why else "")}
                 progress("analysis_failed", id=c["provider_id"], error=str(e)[:120])
         for c in candidates:
             c.setdefault("analysis", {"status": "not_analyzed", "reason": "excluded or outside the visual-analysis budget"})

@@ -129,7 +129,7 @@ Names come from the source title, and the command prints every path it wrote. Ex
 | --- | --- |
 | Brief parsing, eligibility rules, scoring, CLIP inference, frame sampling, scene-cut checks, crops, encoding, manifests, contact sheet, credits | Catalog/metadata API calls to archive.org and commons.wikimedia.org (identifying User-Agent, per-host concurrency limit, retries honouring `Retry-After`); reading **parts** of media files over HTTP Range; one-time model download from Hugging Face |
 
-Video is never downloaded whole. FFmpeg reads through a local byte-counting range proxy, so a 3.4 GB original costs only the windows actually inspected. A configurable byte budget (`--max-mb`, default 400) and per-candidate time and byte caps bound each run. API responses and CLIP embeddings are cached separately (`~/.cache/antiaiclips`). No telemetry.
+Video is never downloaded whole. FFmpeg reads through a local byte-counting range proxy, so a 3.4 GB original costs only the windows actually inspected. The proxy retries throttled (429) and temporarily failing (5xx) requests with a pause, honouring `Retry-After`, and limits simultaneous requests per host, because Wikimedia rate-limits the burst of range requests a seek makes. If a source keeps refusing, the export fails with that reason (for example "429 Too Many Requests") instead of leaving an empty file. A configurable byte budget (`--max-mb`, default 400) and per-candidate time and byte caps bound each run. API responses and CLIP embeddings are cached separately (`~/.cache/antiaiclips`). No telemetry.
 
 ## The score
 
